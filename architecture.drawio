@@ -5,7 +5,7 @@
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
 
-        <mxCell id="title" value="Вариант 2 — Streaming vs Batch: Kappa + суточный пересчёт (без потерь и задвоений)" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="title" value="Вариант 2 — Streaming vs Batch: потоковая обработка + суточный пересчёт" style="text;html=1;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="40" y="5" width="800" height="30" as="geometry"/>
         </mxCell>
 
@@ -26,7 +26,7 @@
         </mxCell>
 
         <!-- Spark -->
-        <mxCell id="sparkC" value="Spark Structured Streaming (Kappa: один код-путь)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f1f8ef;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="sparkC" value="Spark Structured Streaming (близко к Kappa)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f1f8ef;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="560" y="60" width="330" height="420" as="geometry"/>
         </mxCell>
         <mxCell id="jobA" value="&lt;b&gt;Job A — sink событий&lt;/b&gt;&lt;br&gt;parse JSON → dropDuplicates(event_id)&lt;br&gt;в микро-батче → upsert" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="sparkC">
@@ -102,7 +102,7 @@
         </mxCell>
 
         <!-- Batch -->
-        <mxCell id="e10" value="SELECT за сутки по event_time" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=default;fontSize=11;strokeWidth=1.5;exitX=0;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="events" target="batch">
+        <mxCell id="e10" value="SELECT по всем датам event_time" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;labelBackgroundColor=default;fontSize=11;strokeWidth=1.5;exitX=0;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="events" target="batch">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="990" y="332"/>
